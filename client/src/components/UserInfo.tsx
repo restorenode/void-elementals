@@ -27,34 +27,37 @@ const UserInfo = () => {
     fetchBalances()
   }, [currentAccount, getBalances])
   
+  const tokenNames = ['Kurogawa', 'Enbu', 'Retsu', 'Raijuu', 'Shigane', 'Doron', 'Fuujin']
+
   return (
     <div className='balances'>
-      <h1>
-        <a href='https://testnets.opensea.io/collection/void-elementals-2' target='_blank' rel='noopener noreferrer'>
-          Void Elementals
-        </a>
-      </h1>
-      {currentAccount ? balances?.length > 0 && balances[0] !== undefined ? (
-        <table>
-          <tbody>
-            <tr>
-              <td>Kurogawa: {parseInt(balances[0])}</td>
-              <td>Enbu: {parseInt(balances[1])}</td>
-              <td>Retsu: {parseInt(balances[2])}</td>
-            </tr>
-            <tr>
-              <td>Raijuu: {parseInt(balances[3])}</td>
-              <td>Shigane: {parseInt(balances[4])}</td>
-              <td>Doron: {parseInt(balances[5])}</td>
-            </tr>
-            <tr>
-              <td>Fuujin: {parseInt(balances[6])}</td>
-            </tr>
-          </tbody>
-        </table>
+      <h1>Void Elementals</h1>
+      {currentAccount ? (
+        balances?.length > 0 && balances[0] !== undefined ? (
+          <div className='balances__grid'>
+            {tokenNames.map((name, index) => (
+              <div key={index} className='balances__card'>
+                <div className='balances__card-image'>
+                  <img
+                    src={`/src/image-data/void-elementals/${index}.jpg`}
+                    alt={name}
+                    width={80}
+                    height={80}
+                  />
+                </div>
+                <div className='balances__card-info'>
+                  <div className='balances__card-name'>{name}</div>
+                  <div className='balances__card-amount'>{parseInt(balances[index]) || 0}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className='balances__loading'>Loading balances...</p>
+        )
       ) : (
-        <p>Loading balances...</p>
-      ): null}
+        <p className='balances__empty'>Connect your wallet to view your collection</p>
+      )}
     </div>
   )
 }
