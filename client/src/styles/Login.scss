@@ -2,20 +2,66 @@
 
 .login__button {
   cursor: pointer;
-  transition-duration: 0.4s;
-  background-color: black;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  background: rgba(8, 8, 12, 0.95);
+  backdrop-filter: blur(20px);
   color: white;
-  border: 2px solid #9b9b9b;
-  border-radius: 20px;
-  padding: 20px 40px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 12px 24px;
   font-size: 16px;
-  margin-bottom: 40px;
-  justify-content: right;
+  font-weight: 700;
   font-family: 'Cinzel', serif;
-  width: 20%;
+  min-width: 160px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  white-space: nowrap;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent
+    );
+    transition: left 0.6s ease;
+  }
 
   &:hover {
-    background-color: #acacac;
-    color: black;
+    background: rgba(12, 12, 18, 0.98);
+    border-color: rgba(120, 0, 255, 0.6);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 
+      0 8px 24px rgba(120, 0, 255, 0.4),
+      0 0 20px rgba(120, 0, 255, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+    &::before {
+      left: 100%;
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 
+      0 4px 12px rgba(120, 0, 255, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+}
+
+@media (max-width: 768px) {
+  .login__button {
+    padding: 10px 20px;
+    font-size: 14px;
+    min-width: 140px;
   }
 }

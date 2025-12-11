@@ -62,7 +62,7 @@ const ActionGroup: React.FC<ActionGroupProps> = ({ buttonText, executeFn, tokenO
 
   return (
     <div className='action__group'>
-      <div className='image__container'>
+      <div className={`image__container ${tokenOptions2 ? 'trade-layout' : ''}`}>
         <div>
           {
             tokenOptions.map((index) => (
